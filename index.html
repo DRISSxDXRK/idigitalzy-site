@@ -23,19 +23,40 @@
   try{th=localStorage.getItem("idigitalzy-theme");}catch(e2){}
   if(th!=="dark"&&th!=="light")th=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
   document.documentElement.setAttribute("data-theme",th);
-  /* ?lang=fr (or ar/de/es/en) wins over the saved language, so an ad
-     link opens in its own language on a first visit, and that choice
-     is saved for the next visit. Invalid values fall back to saved. */
+  /* Language priority:
+     1. ?lang=fr (or ar/de/es/en) — an ad link opens in its own
+        language, and that choice is saved for the next visit.
+     2. The visitor's saved manual choice from the language picker.
+     3. The phone/device language (navigator.languages, in the
+        device's own preference order; first supported one wins,
+        e.g. fr-MA -> fr, ar-MA -> ar, de-DE -> de, es-ES -> es).
+     4. English, when the device language is not one of the five.
+     An auto-detected device language is NOT saved, so the site keeps
+     matching the device until the visitor picks a language manually. */
+  var SUPPORTED=["en","ar","fr","de","es"];
   var lg=null;
   try{
     var q=new URLSearchParams(window.location.search).get("lang");
     if(q)lg=q.toLowerCase().split(/[-_]/)[0];
   }catch(e2){}
-  if(["en","ar","fr","de","es"].indexOf(lg)>=0){
+  if(SUPPORTED.indexOf(lg)>=0){
     try{localStorage.setItem("idigitalzy-lang",lg);}catch(e2){}
   }else{
+    lg=null;
     try{lg=localStorage.getItem("idigitalzy-lang");}catch(e2){lg=null;}
-    if(["en","ar","fr","de","es"].indexOf(lg)<0)lg="en";
+    if(SUPPORTED.indexOf(lg)<0){
+      lg=null;
+      try{
+        var prefs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language];
+        for(var i=0;i<prefs.length&&!lg;i++){
+          if(!prefs[i])continue;
+          var code=String(prefs[i]).toLowerCase().split(/[-_]/)[0];
+          if(code==="ary")code="ar"; /* Moroccan Arabic */
+          if(SUPPORTED.indexOf(code)>=0)lg=code;
+        }
+      }catch(e2){}
+      if(!lg)lg="en";
+    }
   }
   document.documentElement.lang=lg;
   document.documentElement.dir=lg==="ar"?"rtl":"ltr";
