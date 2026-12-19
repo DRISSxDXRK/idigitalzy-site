@@ -5418,6 +5418,29 @@
       if (add) intent[1] = intent[1].concat(add);
     });
   })();
+  (function(){
+    var addKeys = {
+      dislike:["ma3jbnich","ma3jebnich","ma 3jbnich","ila ma3jbnich"],
+      delivery:["je recois","quand je recois","recevoir la video","delai de livraison","en combien de temps"],
+      rights:["utiliser la video","utiliser en publicite","dans mes pubs","pour mes pubs","en publicite"],
+      results:["vous garantissez","garantissez","garantir les clients","des clients"],
+      noInstagram:["ma3andi instagram","ma 3andi instagram","ma3ndich instagram","ma 3ndich instagram","ma3andi insta"],
+      prepare:["nwjed","nwejed","achno nwjed","khassni nwjed","quoi preparer","que preparer"],
+      pause:["nhabess","nhabes","nhebess","mettre le pack en pause"],
+      languages:["tu parles","vous parlez"],
+      onlyOne:["juste des photos","que des photos","photos sans reel","juste un reel"],
+      posting:["vous postez","qui poste","je poste moi","postez sur mon compte","publiez sur mon compte"],
+      plus:["al mes","im monat","par mois"],
+      included:["achno dakhel","achno ghadi nakhod"],
+      price:["com bian","combian","combiens"],
+      deposit:["في الاول","نخلص في الاول","الاول"],
+      privacyShoot:["bla ma ybanou","ma ybanouch","sans montrer les visages"]
+    };
+    DIGI_INTENTS.forEach(function(intent){
+      var add = addKeys[intent[0]];
+      if (add) intent[1] = intent[1].concat(add);
+    });
+  })();
   var DIGI_LANG_MARKERS = {
     en:["yes","yeah","ok","okay","bank","details","now","send","give","personal","home","famous","empty","competitor","match","women","lens","lighting","software","licensed","subtitles","copy","exactly","rollover","unused","how","much","price","hello","thanks","book","payment","delivery","business","want","can","you","your","what","when","where","cancel","refund","invoice","deposit","the","is","are","do","does","my","me","for","with","and","please","this","that"],
     fr:["oui","combien","prix","bonjour","merci","je","vous","reservation","paiement","livraison","commerce","veux","avez","votre","chez","hors","gratuit","facture","acompte","deplacement","tarif","annulation","retouches","parlez","arabe","est","une","les","des","pour","avec","dans","pas","trop","cher","comment","qui","que","quoi","quand","un","ai","nous","mon","cette","sur","deux","trois","quatre","cinq","reduction","demain","carte","payer","cafe","restaurant"],
@@ -5425,6 +5448,7 @@
     de:["ja","wie","viel","preis","hallo","danke","ich","buchung","zahlung","lieferung","kosten","geschaft","haben","mochte","stornierung","korrektur","ihre","mein","wo","wann","rechnung","anzahlung","sprechen","deutsch","sie","kann","mit","der","die","das","und","ist","fur","bei","von","ein","eine","nicht","bitte","zwei","drei","vier","morgen","karte","rabatt"],
     darija:["bchhal","chhal","taman","bghit","bghina","kifach","wach","labas","kayn","kayna","ghadi","daba","zwin","sahbi","khoya","nkhallas","flous","taswir","tsawer","nhjez","gheda","lyoum","chhar","rkhis","ghali","hanout","bch7al","ch7al","imta","chno","chnou","dyal","m3a","3la","hada","hadi","3andi","3andna","wla","ila","khdit","jouj","juj","tlata","reb3a","khamsa","mazal","mosawir","w","ou"]
   };
+  DIGI_LANG_MARKERS.fr.push("parles","tu","postez","publiez","juste","sans");
   function digiNormalize(s){
     s = String(s || "").toLowerCase();
     try { s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {}
@@ -5487,7 +5511,7 @@
       });
       return arScore >= 2 ? "darijaAr" : "ar";
     }
-    var darijaStrong = ["bchhal","chhal","bch7al","ch7al","shhal","sh7al","bshhal","bghit","bghina","brit","baghi","kifach","wach","wsh","kayn","kayna","ghadi","daba","nkhallas","nkhalas","nhjez","gheda","ghada","lyoum","chhar","hanout","lhanout","ila","khdit","jouj","juj","tlata","reb3a","khamsa","3andi","3ndi","3andna","3ndna","mazal","chno","chnou","shno","dyal","dyali","diali","m3a","3la","mosawir","tsawer","taswir","imta","emta","taman","khoya","khouya","sahbi","sa7bi","t9der","tqder","t9dar","lia","liya","khawi","tcheherni","tchaherni","nbadal","nbeddel","nred","flousi","3lach","ghali","bzaf","kaydir","nakhod","l7wayej","hwayej","tsayboh","tsaybo","ma3ndich","bla","mzyan","safi","wakha","chkoun","fayn","fin","insta"];
+    var darijaStrong = ["bchhal","chhal","bch7al","ch7al","shhal","sh7al","bshhal","bghit","bghina","brit","baghi","kifach","wach","wsh","kayn","kayna","ghadi","daba","nkhallas","nkhalas","nhjez","gheda","ghada","lyoum","chhar","hanout","lhanout","ila","khdit","jouj","juj","tlata","reb3a","khamsa","3andi","3ndi","3andna","3ndna","mazal","chno","chnou","shno","dyal","dyali","diali","m3a","3la","mosawir","tsawer","taswir","imta","emta","taman","khoya","khouya","sahbi","sa7bi","t9der","tqder","t9dar","lia","liya","khawi","tcheherni","tchaherni","nbadal","nbeddel","nred","flousi","3lach","ghali","bzaf","kaydir","nakhod","l7wayej","hwayej","tsayboh","tsaybo","ma3ndich","bla","mzyan","safi","wakha","chkoun","fayn","fin","insta","achno","khassni","nwjed","nwejed","ma3andi","ma3ndich","ma3jbnich"];
     var darijaWeak = ["w","ou","labas","zwin","flous","rkhis","hada","hadi","wla","salam","reel","snack","logo","fes","la","ma","ah"];
     var darijaScore = 0;
     tokens.forEach(function(token){
