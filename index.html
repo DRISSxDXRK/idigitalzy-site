@@ -2399,6 +2399,17 @@
         <blockquote class="review-quote review-quote--ar" lang="ar" dir="rtl">خدمة نقية تبارك الله تصوير إحترافي نتمناو تصور لينا شي فيديو آخر</blockquote>
         <figcaption class="review-business">Boutique Sayidati</figcaption>
       </figure>
+      <figure class="review-card review-card--wide fade">
+        <div class="review-top">
+          <div class="review-rating" role="img" aria-label="5 out of 5">
+            <span class="review-stars" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span>
+            <span class="review-score" aria-hidden="true">5 / 5</span>
+          </div>
+          <span class="review-verified">Verified review</span>
+        </div>
+        <blockquote class="review-quote" lang="fr" dir="ltr">Travail très professionnel, vidéo de haute qualité et équipe au top. Je recommande vivement.</blockquote>
+        <figcaption class="review-business">Fezone</figcaption>
+      </figure>
       </div>
     </div>
   </section>
@@ -5890,6 +5901,7 @@ document.querySelectorAll("[data-copy]").forEach(function(btn){btn.addEventListe
   .reviews-section h2{position:static !important;margin-bottom:clamp(40px,6vh,72px)}
   .reviews-cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:start}
   @media(max-width:850px){.reviews-cards{grid-template-columns:minmax(0,1fr)}}
+  @media(min-width:851px){.review-card--wide{grid-column:1/-1;max-width:780px}}
   .review-card{background:transparent;color:#F4F5F0;border:none;border-radius:0 !important;
     padding:0;min-height:0 !important;gap:20px;box-shadow:none}
   .review-quote{order:1;color:#F4F5F0;font-size:clamp(1.9rem,3.1vw,2.9rem);line-height:1.18;font-weight:500}
